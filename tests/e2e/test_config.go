@@ -14,7 +14,7 @@ type TestConfig struct {
 
 func LoadTestConfig() *TestConfig {
 	config := &TestConfig{
-		MailpitImage:     getEnvOrDefault("MAILPIT_IMAGE", "axllent/mailpit:latest"),
+		MailpitImage:     getEnvOrDefault("MAILPIT_IMAGE", "axllent/mailpit:v1.35.0"),
 		MailcatcherImage: getEnvOrDefault("MAILCATCHER_IMAGE", ""), // Use local build if empty
 		TestDomain:       getEnvOrDefault("TEST_DOMAIN", "test.example.com"),
 		TestTimeout:      getEnvIntOrDefault("TEST_TIMEOUT", 30),
