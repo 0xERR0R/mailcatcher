@@ -1,4 +1,4 @@
-FROM golang:alpine AS builder
+FROM golang:1.27.5-alpine AS builder
 
 RUN apk --no-cache add gcc musl-dev
 
@@ -7,9 +7,9 @@ COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
-RUN go build -o /go/bin/mailcatcher cmd/mailcatcher/*.go
+RUN go build -o /go/bin/mailcatcher ./cmd/mailcatcher
 
-FROM alpine
+FROM alpine:3.25.0
 
 LABEL org.opencontainers.image.source="https://github.com/0xERR0R/mailcatcher" \
       org.opencontainers.image.url="https://github.com/0xERR0R/mailcatcher" \

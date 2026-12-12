@@ -33,7 +33,7 @@ func TestMailcatcherFullWorkflow(t *testing.T) {
 
 	// Start Mailpit container with SMTP authentication enabled
 	mailpitReq := testcontainers.ContainerRequest{
-		Image:        "axllent/mailpit:latest",
+		Image:        LoadTestConfig().MailpitImage,
 		ExposedPorts: []string{"1025/tcp", "8025/tcp"},
 		Networks:     []string{networkName},
 		NetworkAliases: map[string][]string{
@@ -101,7 +101,7 @@ func TestMailcatcherFullWorkflow(t *testing.T) {
 	require.NoError(t, err)
 
 	// Create mailpit client
-	mailpitClient := NewMailpitClient(mailpitHost, mailpitWebPort.Int())
+	mailpitClient := NewMailpitClient(mailpitHost, int(mailpitWebPort.Num()))
 
 	// Clear any existing messages
 	err = mailpitClient.DeleteAllMessages()
@@ -109,7 +109,7 @@ func TestMailcatcherFullWorkflow(t *testing.T) {
 
 	t.Run("Forward email through mailcatcher", func(t *testing.T) {
 		// Send email to mailcatcher
-		err := sendTestEmail(mailcatcherHost, mailcatcherPort.Int(), "test@test.example.com")
+		err := sendTestEmail(mailcatcherHost, int(mailcatcherPort.Num()), "test@test.example.com")
 		require.NoError(t, err)
 
 		// Wait a bit and check mailcatcher logs
@@ -142,7 +142,7 @@ func TestMailcatcherFullWorkflow(t *testing.T) {
 		require.NoError(t, err)
 
 		// Send email with invalid domain
-		err = sendTestEmail(mailcatcherHost, mailcatcherPort.Int(), "test@invalid-domain.com")
+		err = sendTestEmail(mailcatcherHost, int(mailcatcherPort.Num()), "test@invalid-domain.com")
 		require.NoError(t, err)
 
 		// Wait a bit and check that no email was forwarded
