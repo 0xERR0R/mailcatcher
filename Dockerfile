@@ -9,7 +9,7 @@ RUN go mod download
 COPY . .
 RUN go build -o /go/bin/mailcatcher ./cmd/mailcatcher
 
-FROM alpine:3.25.0
+FROM alpine:3.25.1
 
 LABEL org.opencontainers.image.source="https://github.com/0xERR0R/mailcatcher" \
       org.opencontainers.image.url="https://github.com/0xERR0R/mailcatcher" \
